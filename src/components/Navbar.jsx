@@ -5,10 +5,10 @@ import { getRoute, navigateToSection } from '../lib/router';
 
 // These menu items are separate pages (hash routes); the rest are in-page
 // anchors that scroll the home page.
-const PAGE_HASHES = new Set(['#/about', '#/skills']);
+const PAGE_HASHES = new Set(['#/skills']);
 
 const LINKS = [
-  { label: 'About', href: '#/about' },
+  { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#/skills' },
   { label: 'Experience', href: '#experience' },

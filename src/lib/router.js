@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 
-export const ABOUT_HASH = '#/about';
 export const SKILLS_HASH = '#/skills';
 export const CASE_STUDY_PREFIX = '#/case-study/';
 
 // Hash router supporting:
 //   home        -> any URL that isn't a dedicated page hash (the one-page scroll layout)
-//   about       -> #/about (the separate About page)
 //   skills      -> #/skills (the separate Skills & Technologies page)
 //   case-study  -> #/case-study/:slug (the dedicated project case study page)
 // Hash-based so it works cleanly on GitHub Pages without server-side rewrites.
@@ -15,7 +13,6 @@ let pendingSection = null;
 
 export function getRoute() {
   const hash = window.location.hash;
-  if (hash === ABOUT_HASH) return 'about';
   if (hash === SKILLS_HASH) return 'skills';
   if (hash.startsWith(CASE_STUDY_PREFIX)) return 'case-study';
   return 'home';

@@ -6,7 +6,6 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import About from './components/About';
 import Contact from './components/Contact';
-import AboutPage from './pages/AboutPage';
 import SkillsPage from './pages/SkillsPage';
 import CaseStudyPage from './pages/CaseStudyPage';
 import { useRoute, useCaseStudySlug, takePendingSection } from './lib/router';
@@ -32,9 +31,7 @@ export default function App() {
     <div className="min-h-screen bg-paper">
       <Navbar />
       <main>
-        {route === 'about' ? (
-          <AboutPage />
-        ) : route === 'skills' ? (
+        {route === 'skills' ? (
           <SkillsPage />
         ) : route === 'case-study' ? (
           <CaseStudyPage slug={caseStudySlug} />

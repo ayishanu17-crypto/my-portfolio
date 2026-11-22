@@ -397,31 +397,7 @@ export default function CaseStudyPage({ slug }) {
             </motion.section>
           )}
 
-          {/* Hands-on Ownership / Role */}
-          {project.role && project.role.length > 0 && (
-            <motion.section variants={fadeUp} className="space-y-6">
-              <h2 className="font-mono text-xs uppercase tracking-[0.25em] text-white/40">
-                My Role &amp; Responsibilities
-              </h2>
-              <h3 className="font-display uppercase text-3xl md:text-4xl tracking-tight text-white">
-                What I Built &amp; Owned
-              </h3>
-              <ul className="space-y-4 pt-2">
-                {project.role.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-4 rounded-xl border border-white/5 bg-white/[0.01] p-5 text-base md:text-lg text-muted leading-relaxed transition-colors hover:border-white/15"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#FFFF00]"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.section>
-          )}
+
 
           {/* Project Navigation Footer (Next / Prev) */}
           <motion.section

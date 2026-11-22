@@ -1,7 +1,12 @@
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeUp } from '../lib/motion';
 
-// Teaser on the home page — the full story lives on its own page (#/about).
+const HIGHLIGHTS = [
+  { label: 'Full-Stack Web', detail: 'React, Node.js, Tailwind, Firebase' },
+  { label: 'AI/ML', detail: 'Model integration, intelligent interfaces' },
+  { label: 'Performance', detail: 'Fast, accessible, production-ready' },
+];
+
 export default function About() {
   return (
     <section id="about" className="px-6 md:px-10 py-28 md:py-40">
@@ -22,15 +27,30 @@ export default function About() {
             variants={fadeUp}
             className="mx-auto mt-6 max-w-xl text-lg text-muted leading-relaxed"
           >
-            I'm Ayisha — a Full-Stack Developer with a growing passion for AI/ML. I love turning ideas into functional, meaningful digital experiences and learning whatever it takes to make them better.I build fast, ship clean, and
-            care about the details most people never notice.
+            Full-Stack Developer specializing in React, Node.js, and AI/ML-powered web
+            applications. I build production-ready digital products that are fast,
+            accessible, and ship clean, maintainable code. Currently a third-year
+            Computer Science student focused on shipping work that works.
           </motion.p>
+          <motion.div
+            variants={fadeUp}
+            className="mt-16 grid md:grid-cols-3 gap-6"
+          >
+            {HIGHLIGHTS.map((item) => (
+              <div key={item.label} className="p-6 rounded-xl border border-white/10 bg-white/5">
+                <h3 className="mb-2 font-display uppercase text-xl tracking-tight text-ink">
+                  {item.label}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </motion.div>
           <motion.a
             variants={fadeUp}
-            href="#/about"
-            className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:bg-white hover:text-black hover:border-white"
+            href="#contact"
+            className="mt-12 inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:bg-white hover:text-black hover:border-white"
           >
-            Read my story
+            Get in touch
             <span aria-hidden="true">→</span>
           </motion.a>
         </motion.div>
