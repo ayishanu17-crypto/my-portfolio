@@ -1,5 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { scrollFadeUp } from '../lib/motion';
 import { projects } from '../data/projects';
 
@@ -108,72 +107,26 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
-  const targetRef = useRef(null);
-  const scrollRef = useRef(null);
-  const [translateX, setTranslateX] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-  });
-
-  useEffect(() => {
-    const updateTranslation = () => {
-      if (!scrollRef.current) return;
-      // The card row is `w-fit`, so it never scrolls internally, its
-      // clientWidth is identical to its scrollWidth. To know how far the row
-      // must travel, compare its full content width against the viewport width.
-      const scrollWidth = scrollRef.current.scrollWidth;
-      const viewportWidth = targetRef.current?.clientWidth ?? window.innerWidth;
-      const maxTranslate = scrollWidth - viewportWidth;
-      setTranslateX(maxTranslate > 0 ? -maxTranslate : 0);
-    };
-
-    // Delay calculation slightly so CSS layouts/images are computed first
-    const timer = setTimeout(updateTranslation, 100);
-    window.addEventListener('resize', updateTranslation);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateTranslation);
-    };
-  }, []);
-
-  const x = useTransform(scrollYProgress, [0, 1], [0, translateX]);
-
   return (
-    <section ref={targetRef} id="work" className="relative h-[400vh] bg-paper text-white">
-      <div className="sticky top-0 flex h-screen flex-col overflow-y-auto overflow-x-hidden">
-        {/* Header */}
-        <div className="mx-auto flex w-full max-w-[1500px] shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-2 px-6 pt-7 pb-3 md:px-14 md:pt-10">
-          <div>
-            <h2 className="font-display text-[clamp(3.5rem,10vw,8.5rem)] leading-[0.85] text-white uppercase">
-              Projects
-            </h2>
-            <p className="mt-1 font-hand text-xl text-white/40">things I&apos;ve shipped</p>
-          </div>
-          <p className="hidden shrink-0 font-mono text-xs uppercase tracking-[0.25em] text-white/40 lg:block">
-            Keep scrolling →
-          </p>
+    <section id="work" className="relative bg-paper text-white">
+      {/* Header */}
+      <div className="mx-auto flex w-full max-w-[1500px] shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-2 px-6 pt-7 pb-3 md:px-14 md:pt-10 md:pb-16">
+        <div>
+          <h2 className="font-display text-[clamp(3.5rem,10vw,8.5rem)] leading-[0.85] text-white uppercase">
+            Projects
+          </h2>
+          <p className="mt-1 font-hand text-xl text-white/40">things I&apos;ve shipped</p>
         </div>
+      </div>
 
-        {/* Horizontally travelling card row (driven by vertical scroll) */}
-        <div className="relative min-h-0 flex-1">
-          <motion.div
-            ref={scrollRef}
-            style={{ x }}
-            className="flex h-full gap-6 px-6 pt-2 pb-8 md:gap-10 md:px-14"
-          >
-            {projects.map((project, i) => (
-              <div
-                key={project.slug}
-                className="h-full shrink-0 w-[88vw] sm:w-[360px] md:w-[420px] lg:w-[480px]"
-              >
-                <ProjectCard
-                  project={project}
-                  index={i}
-                />
-              </div>
-            ))}
-          </motion.div>
+      {/* 2x2 Grid of project cards */}
+      <div className="mx-auto max-w-[1400px] px-6 md:px-14 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+          {projects.map((project, i) => (
+            <div key={project.slug} className="min-h-[560px]">
+              <ProjectCard project={project} index={i} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
