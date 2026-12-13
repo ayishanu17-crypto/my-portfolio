@@ -1,3 +1,4 @@
+
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeUp } from '../lib/motion';
 
@@ -10,12 +11,16 @@ export default function About() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.4 }}
       >
-        {/* Circular profile photo placeholder — swap <span> for your <img src="me.png" /> */}
-        <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden mb-6 md:mb-8 border border-white/10 bg-white/5">
-          <img src="me.png" alt="Ayisha Shaik" className="w-full h-full object-cover" />
+        {/* Circular Profile Photo */}
+        <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden mb-6 md:mb-8">
+          <img
+            src="/me.png"
+            alt="Ayisha Shaik"
+            className="w-full h-full object-cover object-center scale-125"
+          />
         </div>
 
-        {/* Large introduction heading */}
+        {/* Large Introduction Heading */}
         <motion.h1
           variants={fadeUp}
           className="text-[clamp(2.5rem,7vw,3.5rem)] font-display font-bold leading-[1.1] tracking-tight text-ink uppercase mb-6 md:mb-8"
@@ -23,7 +28,7 @@ export default function About() {
           Hi I'm Ayisha, Full-Stack Developer
         </motion.h1>
 
-        {/* About paragraph */}
+        {/* About Paragraph */}
         <motion.p
           variants={fadeUp}
           className="text-lg text-muted leading-relaxed mb-10 md:mb-12"
@@ -37,7 +42,7 @@ export default function About() {
           open to collaborating on interesting products and opportunities.
         </motion.p>
 
-        {/* Minimal Get in touch button */}
+        {/* Get in Touch Button */}
         <motion.a
           variants={fadeUp}
           href="#contact"
