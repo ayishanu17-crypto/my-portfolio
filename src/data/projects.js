@@ -3,6 +3,65 @@ const shot = (file) => `${import.meta.env.BASE_URL}${file}`;
 
 export const projects = [
   {
+    slug: 'heal',
+    title: 'Heal',
+    category: 'AI Incident Intelligence',
+    tagline: 'Read-only AI agent for evidence-grounded incident diagnosis',
+    timeline: 'SHAASTRA 2027 · Incident Intelligence',
+    year: '2027',
+    image: shot('shots/heal.png'),
+    liveHref: 'https://heal-in62.onrender.com',
+    repoHref: 'https://github.com/ayishanu17-crypto/Heal',
+    screenshots: [
+      { file: shot('shots/heal.png'), caption: 'Heal — incident diagnosis and human approval workflow', tag: 'Project overview' },
+    ],
+    problem:
+      'Investigating data-platform incidents requires correlating evidence scattered across alerts, logs, metrics, lineage, recent changes, and past incidents.',
+    solution:
+      'A read-only AI incident intelligence agent that investigates abnormal signals and produces an evidence-grounded root-cause diagnosis with an auditable tool-call trace.',
+    stack: ['Python', 'LangGraph', 'Gemini', 'Pydantic', 'YAML'],
+    features: [
+      {
+        title: 'Evidence-Grounded Diagnosis',
+        desc: 'Correlates alerts, logs, metrics, recent changes, lineage, and past incidents, citing retrieved evidence for diagnostic claims.',
+      },
+      {
+        title: 'Reusable Failure Playbooks',
+        desc: 'Loads YAML playbooks dynamically, with a generic fallback for incident classes without a dedicated playbook.',
+      },
+      {
+        title: 'Read-Only Investigation',
+        desc: 'Uses audited read-only tools and provides recommendations without write, restart, redeploy, or commit capabilities.',
+      },
+      {
+        title: 'Security-Aware Reporting',
+        desc: 'Masks sensitive values, flags possible prompt injections, and reports confidence and missing evidence instead of guessing.',
+      },
+    ],
+    role: [
+      'Built a LangGraph workflow for observing, investigating, and diagnosing platform incidents',
+      'Implemented read-only investigation tools, YAML playbook loading, and structured diagnosis reports',
+      'Added secret masking, prompt-injection detection, and an auditable tool-call trace',
+    ],
+    results: [
+      { label: 'Diagnosis report sections', value: '12' },
+      { label: 'Investigation turn limit', value: '6' },
+      { label: 'Incident scenarios', value: '4' },
+    ],
+    caseStudy: {
+      challenge:
+        'Correlating simulated platform telemetry and change history while keeping the agent’s conclusions grounded, auditable, and safe.',
+      architecture:
+        'A LangGraph agent uses a bounded investigation loop and strictly read-only tools to gather evidence, then validates its diagnosis as a structured Pydantic report. YAML playbooks provide reusable guidance for known failure classes.',
+      dataFlow:
+        'The runner loads an incident alert and matching playbook, the agent gathers relevant logs, metrics, changes, lineage, and historical incidents, then produces a diagnosis and tool-call trace.',
+      decisions:
+        'The framework is intentionally read-only and requires evidence references for diagnostic claims, separating incident analysis from any remediation actions.',
+      tradeoffs:
+        'The current platform state is represented by local sample data rather than live infrastructure connectors. A later version could add read-only integrations for production telemetry sources.',
+    },
+  },
+  {
     slug: 'roomora',
     title: 'Roomora',
     category: 'AI & Generative Interior Design',
@@ -10,7 +69,7 @@ export const projects = [
     timeline: 'Mar 2026 · Full-Stack AI Platform',
     year: 'Mar 2026',
     image: `${import.meta.env.BASE_URL}shots/roomora-live.png`,
-    liveHref: 'https://roomora-ecru-eight.vercel.app/',
+    liveHref: 'https://roomora-1-q9e2.onrender.com',
     repoHref: null,
     screenshots: [
       { file: shot('shots/roomora-live.png'), caption: 'Roomora — live landing page and hero showcase', tag: 'Deployed capture' },
@@ -186,69 +245,6 @@ export const projects = [
         'I used hybrid persistence (Atlas + local JSON) so the app still works in offline or sandbox environments, silently merging local and remote logs on the history endpoint.',
       tradeoffs:
         'Regex heuristics for C++ and Java avoided install bottlenecks but lack full type checking. A v2 would dockerize language-specific runners for deeper static analysis.',
-    },
-  },
-  {
-    slug: 'kvantum-room',
-    title: 'Kvantum Room',
-    category: 'Real-Time Web Application',
-    tagline: 'Real-time collaborative study platform',
-    timeline: 'Feb 2026 · Hackathon Project',
-    year: 'Feb 2026',
-    image: `${import.meta.env.BASE_URL}shots/kvantum-room-live.png`,
-    liveHref: 'https://ayishanu17-crypto.github.io/study-room/',
-    repoHref: null,
-    screenshots: [
-      { file: shot('shots/kvantum-room-live.png'), caption: 'Kvantum Room — live app landing view', tag: 'Deployed capture' },
-      { file: shot('shots/kvantum-room-live-full.png'), caption: 'Kvantum Room — full-page view', tag: 'Deployed capture' },
-      { file: shot('shots/kvantum-dashboard.jpg'), caption: 'Study dashboard', tag: 'Interface view' },
-      { file: shot('shots/kvantum-chat-room.jpg'), caption: 'Real-time chat room', tag: 'Interface view' },
-      { file: shot('shots/kvantum-ai-solver.jpg'), caption: 'AI doubt assistant', tag: 'Interface view' },
-    ],
-    problem:
-      'Students studying remotely juggle separate apps for chat, whiteboarding, and getting quick help — there was no single space to collaborate in real time.',
-    solution:
-      'A unified study room where classmates chat, draw on a shared whiteboard, and get instant AI-assisted answers, all synced live.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Firebase'],
-    features: [
-      {
-        title: 'Instant Multi-User Sync',
-        desc: 'Sub-100ms bidirectional synchronization between 10+ participants across chat and board.',
-      },
-      {
-        title: 'Collaborative Vector Canvas',
-        desc: 'Interactive whiteboard allowing multiple students to draw, annotate, and brainstorm concurrently.',
-      },
-      {
-        title: 'AI Doubt Assistant',
-        desc: 'Contextual AI solver integrated directly inside the room for rapid conceptual resolution.',
-      },
-      {
-        title: 'Zero-Server Architecture',
-        desc: 'Serverless client-to-Firebase architecture reducing infrastructure overhead to zero.',
-      },
-    ],
-    role: [
-      'Engineered the real-time sync layer on Firebase, supporting 10+ concurrent users at sub-100ms latency',
-      'Built 5+ core modules, including live chat, an AI-powered doubt solver, and a shared whiteboard',
-      'Implemented a fully responsive UI tested across 3+ device viewports with Tailwind CSS',
-    ],
-    results: [
-      { label: 'Concurrent users', value: '10+' },
-      { label: 'Sync latency', value: '<100ms' },
-      { label: 'Core modules shipped', value: '5+' },
-    ],
-    caseStudy: {
-      challenge:
-        'Keeping chat, whiteboard strokes, and doubt-solver state consistent across users without lag that would break the live feel.',
-      architecture:
-        'A Vite + React app talks directly to Firebase with no custom backend. Each study room is a Realtime Database node with child nodes for chat, whiteboard, and doubts, so clients subscribe only to the slices they need.',
-      dataFlow:
-        'A message or stroke is written straight to the room\'s node, and Firebase pushes the diff to every subscribed client. That direct write-and-push path keeps updates under 100ms with no server round-trip.',
-      decisions:
-        'I chose Firebase Realtime Database over a custom WebSocket server to ship fast under the hackathon clock, structuring data so each module synced independently.',
-      tradeoffs:
-        'Firebase made sync quick to ship but offered less conflict control than a CRDT approach. A v2 would use operational transforms for the whiteboard, the most collision-prone part.',
     },
   },
 ];
